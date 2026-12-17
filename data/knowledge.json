@@ -1,10 +1,50 @@
 [
- {"id":"location","title":"Location & access","text":"Northstar Coworking is a fictional demo workspace at 12 Market Street, Wrocław, Poland. The entrance is on the ground floor beside the reception desk. The building is accessible by tram and bus.","tags":"address directions where located transport entrance find"},
- {"id":"parking","title":"Parking & bicycles","text":"Visitors can use 12 free parking spaces on a first-come, first-served basis. Bicycle racks are available beside the main entrance. No parking reservation is required.","tags":"car park drive vehicle bike bicycle parking spaces"},
- {"id":"booking","title":"Booking process","text":"To reserve a workspace, choose a room, date, start and end time, and enter a contact name and email. Review availability and confirm the reservation. A booking reference is issued after confirmation.","tags":"reserve reservation booking process how make book confirmation"},
- {"id":"wifi","title":"Internet & equipment","text":"All workspaces include high-speed Wi-Fi, power outlets and access to a shared printer. Meeting rooms include a display and whiteboard. Ask reception for the guest Wi-Fi password.","tags":"internet wifi wireless printer printing screen monitor equipment whiteboard"},
- {"id":"amenities","title":"Amenities & refreshments","text":"A shared kitchen provides complimentary coffee, tea and drinking water. Members may use the lounge and quiet phone booths during opening hours.","tags":"food drinks coffee tea kitchen refreshments lounge facilities amenities"},
- {"id":"accessibility","title":"Accessibility","text":"The workspace has step-free access, an accessible restroom and height-adjustable desks. Contact reception if you need additional accessibility assistance.","tags":"wheelchair disabled disability accessible step free mobility accessibility"},
- {"id":"rules","title":"House rules","text":"Please keep calls in phone booths or meeting rooms, respect quiet work areas and leave your desk clean. Smoking is not permitted inside the building.","tags":"rules policy noise smoke smoking quiet conduct clean"},
- {"id":"cancellation","title":"Cancellation policy","text":"For this demo, contact reception with your booking reference to request cancellation. Cancellations requested at least 24 hours before the booking are eligible for a full refund. The demo does not process payments or refunds.","tags":"cancel cancellation refund change reschedule policy"}
+  {
+    "id": "location",
+    "title": "Location & access",
+    "text": "Northstar Coworking is a fictional demo workspace at 12 Market Street, Wrocław, Poland. The entrance is on the ground floor beside the reception desk. The building is accessible by tram and bus.",
+    "tags": "address directions where located transport entrance find"
+  },
+  {
+    "id": "parking",
+    "title": "Parking & bicycles",
+    "text": "Visitors can use 12 free parking spaces on a first-come, first-served basis. Bicycle racks are available beside the main entrance. No parking reservation is required.",
+    "tags": "car park drive vehicle bike bicycle parking spaces"
+  },
+  {
+    "id": "booking",
+    "title": "Booking process",
+    "text": "To reserve a workspace, choose a room, date, start and end time, and enter a contact name and email. Review availability and submit for administrator approval. A booking reference is issued with pending status. Check the decision using that reference; only an approved request becomes a confirmed reservation.",
+    "tags": "reserve reservation booking process how make book confirmation"
+  },
+  {
+    "id": "wifi",
+    "title": "Internet & equipment",
+    "text": "All workspaces include high-speed Wi-Fi, power outlets and access to a shared printer. Meeting rooms include a display and whiteboard. Ask reception for the guest Wi-Fi password.",
+    "tags": "internet wifi wireless printer printing screen monitor equipment whiteboard"
+  },
+  {
+    "id": "amenities",
+    "title": "Amenities & refreshments",
+    "text": "A shared kitchen provides complimentary coffee, tea and drinking water. Members may use the lounge and quiet phone booths during opening hours.",
+    "tags": "food drinks coffee tea kitchen refreshments lounge facilities amenities"
+  },
+  {
+    "id": "accessibility",
+    "title": "Accessibility",
+    "text": "The workspace has step-free access, an accessible restroom and height-adjustable desks. Contact reception if you need additional accessibility assistance.",
+    "tags": "wheelchair disabled disability accessible step free mobility accessibility"
+  },
+  {
+    "id": "rules",
+    "title": "House rules",
+    "text": "Please keep calls in phone booths or meeting rooms, respect quiet work areas and leave your desk clean. Smoking is not permitted inside the building.",
+    "tags": "rules policy noise smoke smoking quiet conduct clean"
+  },
+  {
+    "id": "cancellation",
+    "title": "Cancellation policy",
+    "text": "For this demo, contact reception with your booking reference to request cancellation. Cancellations requested at least 24 hours before the booking are eligible for a full refund. The demo does not process payments or refunds.",
+    "tags": "cancel cancellation refund change reschedule policy"
+  }
 ]

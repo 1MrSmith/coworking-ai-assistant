@@ -3,7 +3,16 @@ import re
 from .guardrails import screen,redact
 
 class Chatbot:
-    def __init__(self,store,db,generator): self.store,self.db,self.generator=store,db,generator
+    def __init__(self,store,db,generator,admin=None):
+        self.store,self.db,self.generator,self.admin=store,db,generator,admin
+
+    def request_reservation(self, room, day, start, end, name, email):
+        request = self.admin.store.submit(room, day, start, end, name, email)
+        self.admin.notify(request['reference'])
+        return request
+
+    def reservation_status(self, reference):
+        return self.admin.status(reference)
 
     def ask(self,message):
         ok,q,reason=screen(message)
@@ -12,7 +21,7 @@ class Chatbot:
         if re.search(r'\b(?:how|process|policy)\b',low) and re.search(r'\b(?:book|booking|reserve|reservation)\b',low) and not re.search(r'\b(?:cancel|cancellation|refund)\b',low):
             return self._rag(q)
         if re.search(r'\b(?:book|reserve|reservation|available|availability)\b',low) and not re.search(r'\b(?:parking|cancel|cancellation|refund|wifi|wi-fi|bicycle|bike)\b',low):
-            return {'answer':'Choose a workspace, date and time in the reservation form. Check availability and review the price before confirming.','sources':['Live reservations (SQL)'],'route':'booking'}
+            return {'answer':'Choose a workspace, date and time in the reservation form. Check availability and review the price before submitting for administrator approval.','sources':['Live reservations (SQL)'],'route':'booking'}
         if re.search(r'\b(?:price|prices|cost|rate|rates|pricing|capacity|capacities|people|per hour)\b',low) and not re.search(r'\b(?:parking|refund)\b',low):
             answer='Current hourly rates and capacities: '+'; '.join(f"{r['name']} — €{r['rate']}/hour, {r['capacity']} {'person' if r['capacity']==1 else 'people'}" for r in self.db.rooms())+'.'
             return {'answer':answer,'sources':['Live workspace rates (SQL)'],'route':'sql'}
