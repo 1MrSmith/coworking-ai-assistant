@@ -3,6 +3,7 @@ import datetime as dt
 import re
 import secrets
 from .database import BookingError
+from .reservation_export import clean_name, clean_car, ExportError
 
 
 class ApprovalStore:
@@ -15,12 +16,19 @@ class ApprovalStore:
                 total REAL NOT NULL, name TEXT NOT NULL, email TEXT NOT NULL,
                 status TEXT NOT NULL CHECK(status IN ('pending','approved','refused')),
                 created_at TEXT NOT NULL, decided_at TEXT)''')
+            c.execute('BEGIN IMMEDIATE')
+            columns = {r[1] for r in c.execute('PRAGMA table_info(approval_requests)')}
+            if 'car_number' not in columns: c.execute("ALTER TABLE approval_requests ADD COLUMN car_number TEXT NOT NULL DEFAULT 'NO CAR'")
+            if 'export_status' not in columns: c.execute("ALTER TABLE approval_requests ADD COLUMN export_status TEXT NOT NULL DEFAULT 'not_required'")
+            c.execute("UPDATE approval_requests SET export_status='pending' WHERE status='approved' AND export_status='not_required'")
 
     @staticmethod
     def _now():
         return dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
 
-    def submit(self, room, day, start, end, name, email):
+    def submit(self, room, day, start, end, name, email, car_number=None):
+        try: name, car_number = clean_name(name), clean_car(car_number)
+        except ExportError as e: raise BookingError(str(e)) from None
         if (not isinstance(name, str) or not 1 <= len(name.strip()) <= 100
                 or not isinstance(email, str) or len(email) > 254
                 or not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+', email)):
@@ -29,16 +37,16 @@ class ApprovalStore:
         with self.db.connect() as c:
             c.execute('BEGIN IMMEDIATE')
             quote = self.db._validate(c, room, day, start, end)
-            c.execute('INSERT INTO approval_requests VALUES(?,?,?,?,?,?,?,?,?,?,NULL)',
+            c.execute('INSERT INTO approval_requests(reference,room,day,start,end,total,name,email,status,created_at,car_number) VALUES(?,?,?,?,?,?,?,?,?,?,?)',
                       (ref, room, day, start, end, quote['total'], name.strip(), email,
-                       'pending', self._now()))
+                       'pending', self._now(), car_number))
         return self.status(ref)
 
     def _public(self, row):
         if row is None:
             raise BookingError('Request not found.')
         return {k: row[k] for k in ('reference','room','day','start','end','total',
-                                    'status','created_at','decided_at')}
+                                    'status','created_at','decided_at','export_status')}
 
     def status(self, reference):
         with self.db.connect() as c:
@@ -75,6 +83,6 @@ class ApprovalStore:
                         raise BookingError('Price changed. Refuse this request and ask the guest to resubmit.')
                     c.execute('INSERT INTO reservations VALUES(?,?,?,?,?,?,?)',
                               (reference, row['room'], row['day'], row['start'], row['end'], row['name'], row['email']))
-                c.execute('UPDATE approval_requests SET status=?,decided_at=? WHERE reference=?',
-                          (target, self._now(), reference))
+                c.execute('UPDATE approval_requests SET status=?,decided_at=?,export_status=? WHERE reference=?',
+                          (target, self._now(), 'pending' if target=='approved' else 'not_required', reference))
         return self.status(reference)

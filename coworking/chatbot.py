@@ -6,8 +6,8 @@ class Chatbot:
     def __init__(self,store,db,generator,admin=None):
         self.store,self.db,self.generator,self.admin=store,db,generator,admin
 
-    def request_reservation(self, room, day, start, end, name, email):
-        request = self.admin.store.submit(room, day, start, end, name, email)
+    def request_reservation(self, room, day, start, end, name, email, car_number=None):
+        request = self.admin.store.submit(room, day, start, end, name, email, car_number)
         self.admin.notify(request['reference'])
         return request
 

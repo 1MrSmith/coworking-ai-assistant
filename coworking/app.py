@@ -12,13 +12,20 @@ from .generator import GroundedGenerator
 from .chatbot import Chatbot
 from .approval_store import ApprovalStore
 from .admin_agent import AdministratorAgent
+from .mcp_client import MCPError
 
 ROOT=Path(__file__).resolve().parents[1]
 
 def build(data_dir,model='',require_langchain=False):
     path=Path(data_dir); db=Database(path/'coworking.db'); store=VectorStore(path/'vectors.db')
     store.index(json.loads((ROOT/'data/knowledge.json').read_text(encoding='utf-8')))
-    return Chatbot(store,db,GroundedGenerator(model),AdministratorAgent(ApprovalStore(db),require_langchain)),db
+    admin=AdministratorAgent(ApprovalStore(db),require_langchain)
+    with db.connect() as c:
+        has_approved=c.execute("SELECT 1 FROM approval_requests WHERE status='approved' LIMIT 1").fetchone()
+    if has_approved:
+        try: admin.retry_storage()
+        except MCPError: pass
+    return Chatbot(store,db,GroundedGenerator(model),admin),db
 
 def make_handler(bot,db,admin_token=None):
     admin_token = admin_token or secrets.token_urlsafe(24)
@@ -48,11 +55,13 @@ def make_handler(bot,db,admin_token=None):
                 if self.path=='/api/chat': self.send_json(bot.ask(payload.get('message')))
                 elif self.path in ('/api/quote','/api/reserve'):
                     args=[payload.get(key) for key in ('room','day','start','end')]
-                    result=db.quote(*args) if self.path=='/api/quote' else bot.request_reservation(*args,payload.get('name'),payload.get('email'))
+                    result=db.quote(*args) if self.path=='/api/quote' else bot.request_reservation(*args,payload.get('name'),payload.get('email'),payload.get('car_number'))
                     self.send_json(result)
                 elif self.path=='/api/status': self.send_json(bot.reservation_status(payload.get('reference')))
+                elif self.path=='/api/admin/storage/retry': self.send_json(bot.admin.retry_storage())
                 elif self.path=='/api/admin/decision': self.send_json(bot.admin.decide(payload.get('reference'),payload.get('decision')))
                 else: self.send_json({'error':'Not found'},404)
+            except MCPError: self.send_json({'error':'Storage unavailable; retry later'},503)
             except BookingError as e: self.send_json({'error':str(e)},400)
             except (ValueError,TypeError): self.send_json({'error':'Invalid request'},400)
     return Handler

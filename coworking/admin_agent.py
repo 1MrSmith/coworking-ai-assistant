@@ -4,11 +4,13 @@ No model is permitted to decide a reservation. The administrator's authenticated
 choice is the only input that can trigger the decision tool.
 """
 from .database import BookingError
+from .mcp_client import ReservationMCPClient, MCPError
 
 
 class AdministratorAgent:
     def __init__(self, store, require_langchain=False):
         self.store = store
+        self.storage = ReservationMCPClient(store.db.path)
         self.backend = 'python-fallback'
         self._tools = {'notify': self._notify, 'inbox': self._inbox,
                        'decision': self._decision, 'status': self._status}
@@ -40,7 +42,14 @@ class AdministratorAgent:
 
     def _decision(self, reference: str, decision: str) -> dict:
         """Apply an explicit authenticated human decision to a reservation request."""
-        return self.store.decide(reference, decision)
+        result = self.store.decide(reference, decision)
+        if result['status'] == 'approved':
+            try: self.storage.export(reference)
+            except MCPError: pass  # Durable pending marker; administrator can retry.
+        return self.store.status(reference)
+
+    def retry_storage(self):
+        return self.storage.export()
 
     def _status(self, reference: str) -> dict:
         """Return the contact-free reservation status to the customer agent."""

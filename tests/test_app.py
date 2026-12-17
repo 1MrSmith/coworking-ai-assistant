@@ -44,3 +44,17 @@ def test_http_refuse(server,monday):
     r=post(server,'/api/reserve',{'room':'horizon','day':monday,'start':'10:00','end':'12:00','name':'Demo User','email':'demo@example.com'})
     assert admin_post(server,'/api/admin/decision',{'reference':r['reference'],'decision':'refuse'})['status']=='refused'
     assert post(server,'/api/status',{'reference':r['reference']})['status']=='refused'
+
+
+def test_http_mcp_export_and_retry(server,monday):
+    r=post(server,'/api/reserve',{'room':'horizon','day':monday,'start':'10:00','end':'12:00','name':'Demo User','email':'demo@example.com','car_number':'DEMO 123'})
+    result=admin_post(server,'/api/admin/decision',{'reference':r['reference'],'decision':'approve'})
+    assert result['export_status']=='stored' and 'car_number' not in str(result)
+    assert admin_post(server,'/api/admin/storage/retry',{})=={'stored':1}
+
+
+def test_http_mcp_retry_requires_auth(server):
+    with pytest.raises(urllib.error.HTTPError) as e: post(server,'/api/admin/storage/retry',{})
+    assert e.value.code==401
+    with pytest.raises(urllib.error.HTTPError) as e: urllib.request.urlopen(server+'/private/confirmed_reservations.txt')
+    assert e.value.code==404

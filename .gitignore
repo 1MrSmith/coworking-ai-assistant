@@ -8,3 +8,7 @@ __pycache__/
 .env
 *.log
 data/runtime/
+# Private Stage 3 output (including custom data directories)
+private/
+confirmed_reservations.txt
+.reservations-*
