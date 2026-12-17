@@ -1,0 +1,54 @@
+{
+  "graph_backend": "python-fallback",
+  "agent_backend": "python-fallback",
+  "rows": [
+    {
+      "component": "Chat: four-turn dialogue script",
+      "operations": 20,
+      "concurrency": 4,
+      "successes": 20,
+      "errors": [],
+      "mean_ms": 25.55,
+      "p95_ms": 40.75,
+      "throughput_per_s": 152.05
+    },
+    {
+      "component": "Administrator decision HTTP (includes MCP for approvals)",
+      "operations": 24,
+      "concurrency": 4,
+      "successes": 24,
+      "errors": [],
+      "mean_ms": 436.44,
+      "p95_ms": 907.65,
+      "throughput_per_s": 9.05
+    },
+    {
+      "component": "MCP subprocess export (12 approved rows)",
+      "operations": 12,
+      "concurrency": 4,
+      "successes": 12,
+      "errors": [],
+      "mean_ms": 852.79,
+      "p95_ms": 925.82,
+      "throughput_per_s": 4.68
+    },
+    {
+      "component": "End-to-end HTTP submit / approve / status",
+      "operations": 12,
+      "concurrency": 4,
+      "successes": 12,
+      "errors": [],
+      "mean_ms": 936.81,
+      "p95_ms": 1073.42,
+      "throughput_per_s": 4.13
+    }
+  ],
+  "integrity": {
+    "stored_lines": 24,
+    "bookings": 24,
+    "refused": 12,
+    "expected_bookings": 24,
+    "expected_refused": 12,
+    "passed": true
+  }
+}

@@ -13,7 +13,7 @@ class AdministratorAgent:
         self.storage = ReservationMCPClient(store.db.path)
         self.backend = 'python-fallback'
         self._tools = {'notify': self._notify, 'inbox': self._inbox,
-                       'decision': self._decision, 'status': self._status}
+                       'decision': self._decision, 'decision_only': self._decision_only, 'status': self._status}
         try:
             from langchain_core.runnables import RunnableLambda
             from langchain_core.tools import StructuredTool
@@ -40,6 +40,10 @@ class AdministratorAgent:
         """Retrieve the durable administrator inbox, without guest contact details."""
         return [{**r, 'message': self._notify(r['reference'])['message']} for r in self.store.pending()]
 
+    def _decision_only(self, reference: str, decision: str) -> dict:
+        """Commit the human decision without storage; graph owns the next node."""
+        return self.store.decide(reference, decision)
+
     def _decision(self, reference: str, decision: str) -> dict:
         """Apply an explicit authenticated human decision to a reservation request."""
         result = self.store.decide(reference, decision)
@@ -65,6 +69,11 @@ class AdministratorAgent:
         if not isinstance(reference, str) or decision not in ('approve','refuse'):
             raise BookingError('Invalid decision.')
         return self.workflow({'action':'decision','args':{'reference':reference,'decision':decision}})
+
+    def decide_only(self, reference, decision):
+        if not isinstance(reference, str) or decision not in ('approve','refuse'):
+            raise BookingError('Invalid decision.')
+        return self.workflow({'action':'decision_only','args':{'reference':reference,'decision':decision}})
 
     def status(self, reference):
         if not isinstance(reference, str):

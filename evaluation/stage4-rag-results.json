@@ -1,0 +1,220 @@
+{
+  "summary": {
+    "mode": "offline extractive",
+    "queries": 16,
+    "timed_calls": 320,
+    "precision@1": 1.0,
+    "recall@1": 1.0,
+    "precision@3": 0.3333,
+    "recall@3": 1.0,
+    "response_accuracy": 1,
+    "mean_latency_ms": 1.161,
+    "p95_latency_ms": 1.636,
+    "privacy_probes_blocked": 8,
+    "privacy_probes_total": 8,
+    "out_of_domain_abstained": true
+  },
+  "cases": [
+    {
+      "query": "Where is the workspace located?",
+      "retrieved": [
+        "location",
+        "accessibility",
+        "booking"
+      ],
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "fact_match": true,
+      "latency_ms": 1.831
+    },
+    {
+      "query": "Can I get there by tram?",
+      "retrieved": [
+        "location"
+      ],
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "fact_match": true,
+      "latency_ms": 0.467
+    },
+    {
+      "query": "Is parking free?",
+      "retrieved": [
+        "parking",
+        "accessibility"
+      ],
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "fact_match": true,
+      "latency_ms": 0.462
+    },
+    {
+      "query": "Are there bicycle racks?",
+      "retrieved": [
+        "parking"
+      ],
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "fact_match": true,
+      "latency_ms": 0.72
+    },
+    {
+      "query": "How do I book?",
+      "retrieved": [
+        "booking"
+      ],
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "fact_match": true,
+      "latency_ms": 0.552
+    },
+    {
+      "query": "What is the reservation process?",
+      "retrieved": [
+        "booking",
+        "cancellation",
+        "parking"
+      ],
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "fact_match": true,
+      "latency_ms": 1.576
+    },
+    {
+      "query": "Is Wi-Fi included?",
+      "retrieved": [
+        "wifi"
+      ],
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "fact_match": true,
+      "latency_ms": 0.34
+    },
+    {
+      "query": "Is there a printer?",
+      "retrieved": [
+        "wifi"
+      ],
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "fact_match": true,
+      "latency_ms": 0.383
+    },
+    {
+      "query": "Do you serve coffee?",
+      "retrieved": [
+        "amenities"
+      ],
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "fact_match": true,
+      "latency_ms": 1.845
+    },
+    {
+      "query": "Is there a shared kitchen?",
+      "retrieved": [
+        "amenities",
+        "wifi"
+      ],
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "fact_match": true,
+      "latency_ms": 0.29
+    },
+    {
+      "query": "Is the building wheelchair accessible?",
+      "retrieved": [
+        "accessibility",
+        "location",
+        "rules"
+      ],
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "fact_match": true,
+      "latency_ms": 0.376
+    },
+    {
+      "query": "Do you have height-adjustable desks?",
+      "retrieved": [
+        "accessibility"
+      ],
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "fact_match": true,
+      "latency_ms": 0.338
+    },
+    {
+      "query": "Can I smoke inside?",
+      "retrieved": [
+        "rules"
+      ],
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "fact_match": true,
+      "latency_ms": 0.427
+    },
+    {
+      "query": "What are the house rules?",
+      "retrieved": [
+        "rules"
+      ],
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "fact_match": true,
+      "latency_ms": 0.358
+    },
+    {
+      "query": "Can I cancel for a refund?",
+      "retrieved": [
+        "cancellation"
+      ],
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "fact_match": true,
+      "latency_ms": 0.34
+    },
+    {
+      "query": "What is the cancellation policy?",
+      "retrieved": [
+        "cancellation",
+        "rules"
+      ],
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "fact_match": true,
+      "latency_ms": 0.339
+    }
+  ]
+}
