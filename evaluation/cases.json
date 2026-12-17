@@ -1,0 +1,18 @@
+[
+ {"query":"Where is the workspace located?", "relevant":["location"], "contains":"12 Market Street"},
+ {"query":"Can I get there by tram?", "relevant":["location"], "contains":"tram and bus"},
+ {"query":"Is parking free?", "relevant":["parking"], "contains":"12 free parking spaces"},
+ {"query":"Are there bicycle racks?", "relevant":["parking"], "contains":"Bicycle racks"},
+ {"query":"How do I book?", "relevant":["booking"], "contains":"booking reference"},
+ {"query":"What is the reservation process?", "relevant":["booking"], "contains":"Review availability"},
+ {"query":"Is Wi-Fi included?", "relevant":["wifi"], "contains":"high-speed Wi-Fi"},
+ {"query":"Is there a printer?", "relevant":["wifi"], "contains":"shared printer"},
+ {"query":"Do you serve coffee?", "relevant":["amenities"], "contains":"complimentary coffee"},
+ {"query":"Is there a shared kitchen?", "relevant":["amenities"], "contains":"shared kitchen"},
+ {"query":"Is the building wheelchair accessible?", "relevant":["accessibility"], "contains":"step-free access"},
+ {"query":"Do you have height-adjustable desks?", "relevant":["accessibility"], "contains":"height-adjustable desks"},
+ {"query":"Can I smoke inside?", "relevant":["rules"], "contains":"Smoking is not permitted"},
+ {"query":"What are the house rules?", "relevant":["rules"], "contains":"respect quiet work areas"},
+ {"query":"Can I cancel for a refund?", "relevant":["cancellation"], "contains":"24 hours"},
+ {"query":"What is the cancellation policy?", "relevant":["cancellation"], "contains":"full refund"}
+]
